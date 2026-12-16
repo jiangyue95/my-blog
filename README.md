@@ -60,9 +60,18 @@ The workflow in `.github/workflows/deploy.yml` builds and deploys the site when 
 
 After pushing the repository to GitHub, open **Settings → Pages** and set the source to **GitHub Actions**.
 
-Before using a custom domain, replace the `site` value in `astro.config.mjs` with `https://your-domain` and add a `public/CNAME` file containing the domain on one line. The DNS records must also point to GitHub Pages; follow [GitHub's custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
+The site is configured to use `https://yuejiang.net`; `public/CNAME` preserves that domain in the published site. In the GitHub repository, open **Settings → Pages**, select **GitHub Actions**, and set the custom domain to `yuejiang.net`.
 
-The current `https://example.com` value is a placeholder and must be replaced before publishing.
+At your DNS provider, point the apex domain (`@`) to GitHub Pages with these four `A` records:
+
+| Type | Host | Value |
+| :--- | :--- | :--- |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+
+Optionally add `CNAME` host `www` → `jiangyue95.github.io` so `www.yuejiang.net` redirects to the apex domain. Once DNS has propagated, enable **Enforce HTTPS** in GitHub Pages. See [GitHub's custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) for details.
 
 ## 👀 Want to learn more?
 
