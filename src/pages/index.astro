@@ -13,47 +13,220 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<section class="intro" aria-labelledby="intro-title">
+				<p class="eyebrow">Yue Jiang · Ireland</p>
+				<h1 id="intro-title">Learning to build better Java backends.</h1>
+				<p class="lead">
+					I’m preparing for Graduate and Junior Java backend roles in Ireland. I’m learning Java and
+					Spring Boot by building projects and writing about the decisions, bugs, and lessons along the
+					way.
+				</p>
+				<div class="actions">
+					<a class="button" href="/blog">Read the blog</a>
+					<a class="text-link" href="https://github.com/jiangyue95" target="_blank" rel="noreferrer">
+						Visit my GitHub <span aria-hidden="true">↗</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="projects" aria-labelledby="projects-title">
+				<p class="eyebrow">Selected work</p>
+				<h2 id="projects-title">Java backend projects</h2>
+				<div class="projects-grid">
+					<article class="project-card">
+						<h3>Job Comparer</h3>
+						<p>
+							Compares a CV with a job description and returns a match score, matched and missing skills,
+							and feedback.
+						</p>
+						<p class="stack">Java 17 · Spring Boot 3 · PostgreSQL · Spring AI · AWS EC2</p>
+						<a href="https://github.com/jiangyue95/job-comparer" target="_blank" rel="noreferrer">
+							View repository <span aria-hidden="true">↗</span>
+						</a>
+						<a href="https://jobs.yuejiang.net" target="_blank" rel="noreferrer">
+							Live demo <span aria-hidden="true">↗</span>
+						</a>
+					</article>
+					<article class="project-card">
+						<h3>Clazz LMS</h3>
+						<p>
+							A multi-module learning management system for students, classes, and staff, with dual-token
+							JWT authentication and role-based access control.
+						</p>
+						<p class="stack">Java 17 · Spring Boot 3 · Spring Security · MyBatis · Flyway</p>
+						<a href="https://github.com/jiangyue95/clazz-lms" target="_blank" rel="noreferrer">
+							View repository <span aria-hidden="true">↗</span>
+						</a>
+					</article>
+					<article class="project-card">
+						<h3>Jastodon</h3>
+						<p>
+							A single-user, federated server compatible with Mastodon, implementing ActivityPub,
+							WebFinger, and HTTP Signatures.
+						</p>
+						<p class="stack">Java 21 · Spring Boot 4 · ActivityPub · WebFinger</p>
+						<a href="https://github.com/jiangyue95/jastodon" target="_blank" rel="noreferrer">
+							View repository <span aria-hidden="true">↗</span>
+						</a>
+					</article>
+				</div>
+			</section>
+
+			<section class="writing" aria-labelledby="writing-title">
+				<div>
+					<p class="eyebrow">Notes from the journey</p>
+					<h2 id="writing-title">I write to make the learning stick.</h2>
+					<p>
+						This blog is where I explain what I’ve learned, how I approached a problem, and why I chose
+						one solution over another.
+					</p>
+				</div>
+				<a class="text-link" href="/blog">Browse the blog <span aria-hidden="true">→</span></a>
+			</section>
+
+			<section class="contact" aria-labelledby="contact-title">
+				<h2 id="contact-title">Let’s connect</h2>
+				<p>I’m working toward Graduate and Junior Java backend opportunities in Ireland.</p>
+				<a class="text-link" href="https://github.com/jiangyue95" target="_blank" rel="noreferrer">
+					Find me on GitHub <span aria-hidden="true">↗</span>
+				</a>
+			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main {
+		padding-top: 5rem;
+		padding-bottom: 5rem;
+	}
+	.intro {
+		padding: 1.5rem 0 3.5rem;
+	}
+	.eyebrow {
+		margin: 0 0 0.75rem;
+		color: rgb(var(--gray));
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+	h1 {
+		max-width: 13ch;
+		font-size: clamp(2.5rem, 8vw, 4.25rem);
+		letter-spacing: -0.045em;
+	}
+	.lead {
+		max-width: 38rem;
+		margin: 1.25rem 0 1.75rem;
+		font-size: 1.15rem;
+	}
+	.actions {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1rem 1.5rem;
+	}
+	.button {
+		display: inline-block;
+		padding: 0.65rem 1rem;
+		border-radius: 6px;
+		background: var(--accent);
+		color: white;
+		font-size: 0.95rem;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.button:hover {
+		background: var(--accent-dark);
+		color: white;
+	}
+	.text-link {
+		font-size: 0.95rem;
+		font-weight: 700;
+	}
+	.projects,
+	.writing,
+	.contact {
+		padding: 2.5rem 0;
+		border-top: 1px solid rgb(var(--gray-light));
+	}
+	h2 {
+		font-size: clamp(1.7rem, 5vw, 2.25rem);
+		letter-spacing: -0.03em;
+	}
+	h3 {
+		font-size: 1.15rem;
+	}
+	.projects-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: 1.25rem;
+		margin-top: 1.75rem;
+	}
+	.project-card {
+		display: flex;
+		flex-direction: column;
+		padding: 1.25rem;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.72);
+	}
+	.project-card p,
+	.writing p,
+	.contact p {
+		margin-bottom: 0;
+		font-size: 0.95rem;
+	}
+	.project-card h3 {
+		margin-bottom: 0.5rem;
+	}
+	.project-card .stack {
+		margin-top: 0.9rem;
+		color: rgb(var(--gray));
+		font-size: 0.8rem;
+		line-height: 1.5;
+	}
+	.project-card a {
+		margin-top: auto;
+		padding-top: 1rem;
+		font-size: 0.9rem;
+		font-weight: 700;
+	}
+	.project-card a + a {
+		margin-top: 0;
+		padding-top: 0.5rem;
+	}
+	.writing {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 2rem;
+	}
+	.writing > div {
+		max-width: 34rem;
+	}
+	.writing .text-link {
+		flex: 0 0 auto;
+		margin-bottom: 0.25rem;
+	}
+	.contact p {
+		margin: 0.75rem 0;
+	}
+	@media (max-width: 640px) {
+		main {
+			padding-top: 2.5rem;
+			padding-bottom: 3rem;
+		}
+		.projects-grid {
+			grid-template-columns: 1fr;
+			gap: 0.75rem;
+		}
+		.writing {
+			align-items: start;
+			flex-direction: column;
+			gap: 0.75rem;
+		}
+	}
+</style>
