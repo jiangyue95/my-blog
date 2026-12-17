@@ -2,12 +2,17 @@
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import mermaid from 'astro-mermaid';
 import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://yuejiang.net',
-	integrations: [mdx(), sitemap()],
+	integrations: [
+		mermaid({ theme: 'neutral', autoTheme: false, enableLog: false }),
+		mdx(),
+		sitemap(),
+	],
 	fonts: [
 		{
 			provider: fontProviders.local(),
